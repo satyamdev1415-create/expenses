@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    Expense Tracker Dashboard
+</h1>
+
+<a href="{% url 'add_expense' %}"
+   class="btn btn-success mb-4">
+
+   Add Expense
+
+</a>
+
+<div class="row mb-4">
+
+    <div class="col-md-6">
+
+        <div class="card shadow p-3">
+
+            <h4>Total Expense</h4>
+
+            <h2>₹ {{ total_expense }}</h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow p-3">
+
+            <h4>This Month</h4>
+
+            <h2>₹ {{ monthly_expense }}</h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<h3 class="mb-3">
+    Category Summary
+</h3>
+
+<div class="row mb-5">
+
+    <div class="col-md-3">
+
+        <div class="card p-3 shadow">
+
+            <h5>Food</h5>
+
+            <h4>₹ {{ food_total }}</h4>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card p-3 shadow">
+
+            <h5>Travel</h5>
+
+            <h4>₹ {{ travel_total }}</h4>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card p-3 shadow">
+
+            <h5>Shopping</h5>
+
+            <h4>₹ {{ shopping_total }}</h4>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card p-3 shadow">
+
+            <h5>Bills</h5>
+
+            <h4>₹ {{ bills_total }}</h4>
+
+        </div>
+
+    </div>
+
+</div>
+
+<h3 class="mb-3">
+    Expense List
+</h3>
+
+<table class="table table-bordered table-striped">
+
+    <tr>
+
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Actions</th>
+
+    </tr>
+
+    {% for expense in expenses %}
+
+    <tr>
+
+        <td>{{ expense.title }}</td>
+
+        <td>₹ {{ expense.amount }}</td>
+
+        <td>{{ expense.category }}</td>
+
+        <td>{{ expense.date }}</td>
+
+        <td>
+
+            <a href="{% url 'edit_expense' expense.id %}"
+               class="btn btn-warning btn-sm">
+
+               Edit
+
+            </a>
+
+            <a href="{% url 'delete_expense' expense.id %}"
+               class="btn btn-danger btn-sm">
+
+               Delete
+
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
